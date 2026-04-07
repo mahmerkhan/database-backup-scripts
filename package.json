@@ -1,0 +1,38 @@
+{
+  "name": "database-backup-script",
+  "version": "1.0.0",
+  "description": "API service to back up MongoDB and MySQL databases to the Desktop, zip them, and restore them locally.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node init && nodemon src/server.js",
+    "start": "node init && node src/server.js",
+    "check": "node --check src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmerpluton/database-backup-script.git"
+  },
+  "keywords": [
+    "backup",
+    "mongodb",
+    "mysql",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ahmerpluton/database-backup-script/issues"
+  },
+  "homepage": "https://github.com/ahmerpluton/database-backup-script#readme",
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "pino": "^10.0.0",
+    "pino-http": "^11.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

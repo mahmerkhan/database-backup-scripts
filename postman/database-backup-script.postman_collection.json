@@ -1,0 +1,109 @@
+{
+  "info": {
+    "_postman_id": "c692d8c6-8a05-489a-8580-b2f55f1d8fa6",
+    "name": "Database Backup Script",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Backup Mongo + MySQL",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"backupName\": \"client-prod\",\n  \"mongo\": {\n    \"uri\": \"mongodb+srv://username:password@cluster.mongodb.net/?retryWrites=true&w=majority\",\n    \"dbName\": \"client_mongo_db\"\n  },\n  \"mysql\": {\n    \"host\": \"203.0.113.10\",\n    \"port\": 3306,\n    \"user\": \"root\",\n    \"password\": \"secret\",\n    \"dbName\": \"client_mysql_db\"\n  },\n  \"localRestore\": {\n    \"mongoUri\": \"mongodb://127.0.0.1:27017\",\n    \"mongoDbName\": \"client_mongo_db_local\",\n    \"mysql\": {\n      \"host\": \"127.0.0.1\",\n      \"port\": 3306,\n      \"user\": \"root\",\n      \"password\": \"\",\n      \"dbName\": \"client_mysql_db_local\"\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/backups",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "backups"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Backup Mongo Only",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"backupName\": \"mongo-only\",\n  \"mongo\": {\n    \"uri\": \"mongodb+srv://username:password@cluster.mongodb.net/?retryWrites=true&w=majority\",\n    \"dbName\": \"client_mongo_db\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/backups",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "backups"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Backup MySQL Only",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"backupName\": \"mysql-only\",\n  \"mysql\": {\n    \"host\": \"203.0.113.10\",\n    \"port\": 3306,\n    \"user\": \"root\",\n    \"password\": \"secret\",\n    \"dbName\": \"client_mysql_db\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/backups",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "backups"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
